@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Une Question Importante... 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 6s ease-in infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Card */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 
+                0 25px 60px rgba(255, 100, 130, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+            position: relative;
+            overflow: hidden;
+            animation: cardEntrance 1s ease-out;
+        }
+
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 182, 193, 0.1),
+                transparent
+            );
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        /* Cute Character */
+        .character {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .character.sad {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            75% { transform: translateX(10px) rotate(5deg); }
+        }
+
+        .character.happy {
+            animation: celebrate 0.5s ease-in-out;
+        }
+
+        @keyframes celebrate {
+            0% { transform: scale(1) rotate(0); }
+            25% { transform: scale(1.3) rotate(-10deg); }
+            50% { transform: scale(1.3) rotate(10deg); }
+            75% { transform: scale(1.3) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        /* Title */
+        .title {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: #e75480;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(231, 84, 128, 0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* Question */
+        .question {
+            font-size: 1.8rem;
+            color: #333;
+            margin: 20px 0 30px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .highlight {
+            color: #e75480;
+            position: relative;
+        }
+
+        .highlight::after {
+            content: '💕';
+            position: absolute;
+            right: -30px;
+            top: -10px;
+            font-size: 1rem;
+            animation: heartBeat 1s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Joke Box */
+        .joke-box {
+            background: linear-gradient(135deg, #fff5f5, #ffe0e6);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px dashed #ffb6c1;
+            position: relative;
+        }
+
+        .joke-label {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff69b4;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .joke-text {
+            font-size: 1rem;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .joke-btn {
+            background: none;
+            border: none;
+            color: #e75480;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .joke-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            min-height: 80px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 15px 50px;
+            font-size: 1.3rem;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b95, #ff8fab);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 149, 0.4);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 10px 30px rgba(255, 107, 149, 0.4); }
+            50% { box-shadow: 0 10px 50px rgba(255, 107, 149, 0.7); }
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 107, 149, 0.5);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #ccc, #999);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.1s;
+        }
+
+        .btn-no.shrinking {
+            transform: scale(0.7);
+            opacity: 0.5;
+        }
+
+        .btn-no.tiny {
+            transform: scale(0.3);
+            opacity: 0.3;
+            padding: 5px 15px;
+            font-size: 0.6rem;
+        }
+
+        .btn-no.running {
+            position: fixed;
+            z-index: 1000;
+        }
+
+        /* Plea Messages */
+        .plea {
+            position: fixed;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e75480;
+            z-index: 999;
+            animation: popIn 0.3s ease-out;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            background: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Success Screen */
+        .success-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .success-screen.show {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .success-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            color: #e75480;
+            margin-bottom: 20px;
+        }
+
+        .success-hearts {
+            font-size: 4rem;
+            animation: heartExplosion 1s ease-out;
+        }
+
+        @keyframes heartExplosion {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.5); }
+            100% { transform: scale(1); }
+        }
+
+        .success-message {
+            font-size: 1.3rem;
+            color: #666;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .love-meter {
+            background: #ffe0e6;
+            border-radius: 50px;
+            height: 30px;
+            margin: 30px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .love-fill {
+            background: linear-gradient(90deg, #ff6b95, #ff8fab, #ff6b95);
+            background-size: 200% 100%;
+            height: 100%;
+            width: 0;
+            border-radius: 50px;
+            animation: loveFill 2s ease-out forwards, shimmer 2s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        @keyframes loveFill {
+            to { width: 100%; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 1000;
+            animation: confettiFall 3s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Counter */
+        .no-counter {
+            font-size: 0.9rem;
+            color: #999;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .card {
+                padding: 30px 20px;
+            }
+            .title {
+                font-size: 2rem;
+            }
+            .question {
+                font-size: 1.4rem;
+            }
+            .btn {
+                padding: 12px 35px;
+                font-size: 1.1rem;
+            }
+            .success-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Easter Egg */
+        .secret-message {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.7);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="container">
+        <div class="card" id="questionCard">
+            <div class="character" id="character">🥺</div>
+            <h1 class="title">Hey toi... 💫</h1>
+            <p class="question">
+                Est-ce que tu veux être <span class="highlight">ma Valentine</span> ?
+            </p>
+
+            <div class="joke-box">
+                <span class="joke-label">😂 Blague de drague</span>
+                <p class="joke-text" id="jokeText">Tu dois être un aimant parce que je suis attiré vers toi !</p>
+                <button class="joke-btn" onclick="newJoke()">🔄 Une autre blague</button>
+            </div>
+
+            <div class="buttons" id="buttonsContainer">
+                <button class="btn btn-yes" onclick="sayYes()">Oui 💕</button>
+                <button class="btn btn-no" id="noBtn" onmouseover="runAway()" onclick="handleNo()">Non 😢</button>
+            </div>
+
+            <p class="no-counter" id="noCounter"></p>
+        </div>
+
+        <!-- Success Screen -->
+        <div class="success-screen" id="successScreen">
+            <div class="success-hearts">💕💖💕</div>
+            <h1 class="success-title">OUIIII ! 🎉</h1>
+            <p class="success-message">
+                Je savais que tu dirais oui ! 😍<br>
+                Tu viens de faire de moi la personne<br>
+                la plus heureuse du monde ! 🌍✨
+            </p>
+            <div class="love-meter">
+                <div class="love-fill">AMOUR: 100% 💕</div>
+            </div>
+            <p class="success-message">
+                Prépare-toi pour la meilleure<br>
+                Saint-Valentin de ta vie ! 🌹💝
+            </p>
+            <div style="font-size: 3rem; margin-top: 20px;">
+                🍫🌹💐🎁💌
+            </div>
+        </div>
+    </div>
+
+    <p class="secret-message" onclick="secretMode()">fait avec ❤️</p>
+
+    <script>
+        const jokes = [
+            "Tu dois être un aimant parce que je suis attiré vers toi ! 🧲",
+            "Tu crois au coup de foudre ou je dois repasser ? ⚡",
+            "Est-ce que t'as un GPS ? Parce que je me suis perdu dans tes yeux 🗺️",
+            "Tu dois être fatiguée... parce que tu as couru dans ma tête toute la journée ! 🏃‍♀️",
+            "Si tu étais un triangle, tu serais aigu... parce que t'es trop cute ! 📐",
+            "T'es WiFi ? Parce que je sens une connexion entre nous 📶",
+            "Tu dois être un parking... parce que je suis garé devant toi depuis 10 min 🚗",
+            "Tu connais la différence entre toi et mon café ? ... Aucune, vous me faites tous les deux craquer ☕",
+            "Si t'étais un Pokémon, je te choisirais ! 🎮",
+            "T'es Google ? Parce que t'as tout ce que je recherche 🔍",
+            "Ton père est boulanger ? Parce que t'es un vrai petit pain ! 🥐",
+            "J'ai perdu mon numéro, je peux avoir le tien ? 📱",
+            "Tu dois être du chocolat... parce que tu fais fondre mon cœur 🍫",
+            "Est-ce que tu crois au destin ? Parce que je crois que c'était écrit qu'on se rencontre ✨",
+            "Si les regards pouvaient tuer, tu serais une arme de destruction massive 💥"
+        ];
+
+        const pleas = [
+            "Attends, réfléchis bien ! 🥺",
+            "Sérieux ?! 😭",
+            "Mon cœur se brise ! 💔",
+            "Nooon reviens ! 😢",
+            "S'il te plaîîîît ! 🙏",
+            "Je peux pas vivre sans toi ! 😩",
+            "Tu rigoles j'espère ? 🤨",
+            "MAIS POURQUOI ?! 😫",
+            "Je vais pleurer ! 😿",
+            "Allez quoi ! 🥹",
+            "Un petit effort ! 💪",
+            "Dis oui et je fais la vaisselle ! 🍽️",
+            "Je te promets des câlins infinis ! 🤗",
+            "CLIQUE SUR OUI !! 👆",
+            "C'est pas sympa 😤"
+        ];
+
+        const characters = {
+            normal: "🥺",
+            sad: "😢",
+            crying: "😭",
+            desperate: "💀",
+            happy: "🥰"
+        };
+
+        let noCount = 0;
+        let currentJoke = 0;
+        let noBtn = document.getElementById('noBtn');
+        let lastPleaTime = 0;
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsBg');
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '❤️', '💘', '💞'];
+            
+            setInterval(() => {
+                const heart = document.createElement('span');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 7000);
+            }, 300);
+        }
+
+        // New joke
+        function newJoke() {
+            currentJoke = (currentJoke + 1) % jokes.length;
+            const jokeText = document.getElementById('jokeText');
+            jokeText.style.opacity = 0;
+            setTimeout(() => {
+                jokeText.textContent = jokes[currentJoke];
+                jokeText.style.opacity = 1;
+            }, 200);
+        }
+
+        // Run away from cursor
+        function runAway() {
+            if (noCount >= 10) return; // Stop running after too many attempts
+            
+            const btn = document.getElementById('noBtn');
+            const card = document.querySelector('.card');
+            const cardRect = card.getBoundingClientRect();
+            
+            // Random position within card
+            const maxX = cardRect.width - btn.offsetWidth - 40;
+            const maxY = 100;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            btn.style.position = 'absolute';
+            btn.style.left = randomX + 'px';
+            btn.style.bottom = randomY + 'px';
+            
+            // Show plea message
+            const now = Date.now();
+            if (now - lastPleaTime > 500) {
+                showPlea();
+                lastPleaTime = now;
+            }
+        }
+
+        // Show plea message
+        function showPlea() {
+            const plea = document.createElement('div');
+            plea.className = 'plea';
+            plea.textContent = pleas[Math.min(noCount, pleas.length - 1)];
+            plea.style.left = (Math.random() * 60 + 20) + '%';
+            plea.style.top = (Math.random() * 30 + 20) + '%';
+            document.body.appendChild(plea);
+            
+            setTimeout(() => plea.remove(), 1500);
+        }
+
+        // Handle No click
+        function handleNo() {
+            noCount++;
+            const character = document.getElementById('character');
+            const counterEl = document.getElementById('noCounter');
+            
+            // Update character
+            if (noCount <= 3) {
+                character.textContent = characters.sad;
+            } else if (noCount <= 6) {
+                character.textContent = characters.crying;
+            } else {
+                character.textContent = characters.desperate;
+            }
+            character.className = 'character sad';
+            setTimeout(() => character.className = 'character', 500);
+            
+            // Shrink button
+            const btn = document.getElementById('noBtn');
+            if (noCount >= 3 && noCount < 6) {
+                btn.classList.add('shrinking');
+            } else if (noCount >= 6) {
+                btn.classList.add('tiny');
+            }
+            
+            // Update counter
+            if (noCount >= 3) {
+                counterEl.textContent = `Tu as cliqué "Non" ${noCount} fois... 😢 Pourquoi tu me fais ça ?!`;
+            }
+            
+            // Make Yes button bigger
+            const yesBtn = document.querySelector('.btn-yes');
+            yesBtn.style.transform = `scale(${1 + noCount * 0.1})`;
+            
+            // After too many no's, disable button
+            if (noCount >= 10) {
+                btn.textContent = "OK t'as gagné 😭";
+                btn.onclick = null;
+                btn.onmouseover = null;
+                btn.style.position = 'relative';
+                btn.style.left = 'auto';
+                btn.style.bottom = 'auto';
+            }
+            
+            showPlea();
+        }
+
+        // Say Yes
+        function sayYes() {
+            const questionCard = document.getElementById('questionCard');
+            const successScreen = document.getElementById('successScreen');
+            const character = document.getElementById('character');
+            
+            // Happy character
+            character.textContent = characters.happy;
+            character.className = 'character happy';
+            
+            // Confetti explosion
+            createConfetti();
+            
+            // Switch screens
+            setTimeout(() => {
+                questionCard.style.display = 'none';
+                successScreen.classList.add('show');
+                
+                // More confetti
+                setInterval(createConfetti, 2000);
+            }, 800);
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#ff6b95', '#ff8fab', '#ffd1dc', '#fff0f3', '#ffb6c1', '#ff69b4', '#ff1493'];
+            const shapes = ['❤️', '💕', '💖', '✨', '🎉', '💐', '🌹'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    
+                    // Random between shape or colored square
+                    if (Math.random() > 0.5) {
+                        confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                        confetti.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                        confetti.style.background = 'none';
+                    } else {
+                        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    }
+                    
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // Secret mode (easter egg)
+        let secretClicks = 0;
+        function secretMode() {
+            secretClicks++;
+            if (secretClicks >= 5) {
+                document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                alert('🌈 Mode arc-en-ciel activé ! Tu es génial(e) d\'avoir trouvé ça ! 💜');
+            }
+        }
+
+        // Initialize
+        createFloatingHearts();
+        
+        // Shuffle jokes
+        jokes.sort(() => Math.random() - 0.5);
+        document.getElementById('jokeText').textContent = jokes[0];
+    </script>
+</body>
+</html>
